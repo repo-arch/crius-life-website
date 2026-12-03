@@ -1,0 +1,168 @@
+{
+ "slug": "bone-health",
+ "title": "Bone Health",
+ "intro": [
+  "At Crius Life Sciences, we are dedicated to strengthening bone density and enhancing joint mobility through scientifically formulated nutraceutical solutions. Our private label offerings are specifically designed to support bone strength, cartilage regeneration, and joint flexibility, helping individuals maintain an active and pain-free lifestyle.",
+  "From enhancing calcium absorption and promoting bone mineralization to reducing inflammation and supporting joint lubrication, our formulations are developed using clinically validated ingredients to address the key factors affecting bone and joint health. Each supplement is backed by science, ensuring efficacy and safety, while meeting global quality standards for superior health benefits."
+ ],
+ "hero": {
+  "src": "/__l5e/assets-v1/ae2e47c9-39bc-4ea3-801f-3949a8434bfd/bone-joint-health-hero-img.webp",
+  "w": 1000,
+  "h": 1000,
+  "alt": "Bone Health"
+ },
+ "groups": [
+  {
+   "label": "CALCIUM DEFICIENCY",
+   "intro": [],
+   "products": [
+    {
+     "slug": "bone-care-lipo",
+     "category": "bone-health",
+     "name": "Bone Care Lipo",
+     "image": {
+      "src": "/__l5e/assets-v1/64743d76-b548-4328-9fc1-05687c6a3831/b1.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care Lipo"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/b22bf5ac-b25a-41d4-825f-61604e05621e/bl1.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care Lipo logo"
+     }
+    },
+    {
+     "slug": "bone-care-algal",
+     "category": "bone-health",
+     "name": "Bone Care Algal",
+     "image": {
+      "src": "/__l5e/assets-v1/e28e38c6-830b-4d84-8a3d-b1d84a8fa5ea/b2.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care Algal"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/4fb6f05a-8701-4adc-a92f-1396ff381502/bl2.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care Algal logo"
+     }
+    },
+    {
+     "slug": "bone-care-coral",
+     "category": "bone-health",
+     "name": "Bone Care Coral",
+     "image": {
+      "src": "/__l5e/assets-v1/56951282-f247-4e9b-91fa-327bbfae4010/b3.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care Coral"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/6371a28d-255d-432c-93a9-0940205d1c5a/bl4.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care Coral logo"
+     }
+    },
+    {
+     "slug": "bone-care-zorb",
+     "category": "bone-health",
+     "name": "Bone Care Zorb",
+     "image": {
+      "src": "/__l5e/assets-v1/738ca622-cc4d-4be5-beca-2e3ddf99fe1c/b5.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care Zorb"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/8b4c26bb-76d1-41f0-9db0-88ab67195fca/bl3.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care Zorb logo"
+     }
+    },
+    {
+     "slug": "bone-care-oro",
+     "category": "bone-health",
+     "name": "Bone Care ORO",
+     "image": {
+      "src": "/__l5e/assets-v1/513e7d60-0381-48f3-b01d-b3e472162208/b6.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care ORO"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/55ff07ab-b022-4356-85e6-5660e2708936/bl6.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care ORO logo"
+     }
+    },
+    {
+     "slug": "bone-care-ccm",
+     "category": "bone-health",
+     "name": "Bone Care CCM",
+     "image": {
+      "src": "/__l5e/assets-v1/57ab68ff-f07a-48f2-901f-64e42c19f6b9/b7.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care CCM"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/57dc5402-81a1-4a1e-bccf-dccb5efbc2d3/bl5.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care CCM logo"
+     }
+    },
+    {
+     "slug": "bone-care-o-shell",
+     "category": "bone-health",
+     "name": "Bone Care O-Shell",
+     "image": {
+      "src": "/__l5e/assets-v1/f9884040-1413-4637-9b39-aed40ed3ec75/b8.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care O-Shell"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/d67b52c4-3d5e-44cc-bd41-2bbbb4cddb97/bl7.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care O-Shell logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "FRACTURE HEAL",
+   "intro": [],
+   "products": [
+    {
+     "slug": "bone-care-frac-h",
+     "category": "bone-health",
+     "name": "Bone Care Frac-H",
+     "image": {
+      "src": "/__l5e/assets-v1/0e56d389-7831-4d1f-b46b-56dc55e42909/b4.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Bone Care Frac-H"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/91229c06-2401-4001-877e-fabbe3e4a4ae/bl8.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Bone Care Frac-H logo"
+     }
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "title": "Partner with Crius Life Sciences to expand your product portfolio with high-quality bone and joint health supplements,",
+  "text": "tailored to meet the growing demand for advanced musculoskeletal support. Let us help you create a trusted brand that empowers individuals to stay strong, mobile, and active at any age."
+ }
+}

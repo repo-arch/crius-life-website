@@ -1,0 +1,152 @@
+{
+ "slug": "beauty-hair-skin-nails",
+ "title": "Beauty (Hair, Skin, & Nails)",
+ "intro": [
+  "At Crius Life Sciences, we are committed to enhancing beauty and wellness through scientifically formulated nutraceutical solutions. Our private label offerings are specifically designed to support **hair health, skin radiance, and nail strength**, helping individuals achieve beauty from within.",
+  "From **nourishing hair follicles and boosting collagen production to protecting against oxidative stress and promoting skin hydration**, our formulations address the key factors influencing hair, skin, and nail health. Developed using clinically validated ingredients, our supplements ensure **efficacy and safety**, meeting global quality standards."
+ ],
+ "hero": {
+  "src": "/__l5e/assets-v1/0ffd86ee-1219-49c9-ab79-7c08b56496a8/beauty-hero-img.webp",
+  "w": 1000,
+  "h": 1000,
+  "alt": "Beauty (Hair, Skin, & Nails)"
+ },
+ "groups": [
+  {
+   "label": "SKIN HEALTH",
+   "intro": [],
+   "products": [
+    {
+     "slug": "skin-hydra",
+     "category": "beauty-hair-skin-nails",
+     "name": "Skin-Hydra",
+     "image": {
+      "src": "/__l5e/assets-v1/d373ee74-5ac2-48bf-94b7-8e08b42b8a4f/s66.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Skin-Hydra"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/b7c4dc4b-45ce-47db-abce-86327d496100/s1.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Skin-Hydra logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "SKIN HEALTH (ORAL MOSTURAISER)",
+   "intro": [],
+   "products": [
+    {
+     "slug": "hydra-fay",
+     "category": "beauty-hair-skin-nails",
+     "name": "Hydra-Fay",
+     "image": {
+      "src": "/__l5e/assets-v1/0f53d789-6e2b-4592-8a8d-7795fd0d9134/s11.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Hydra-Fay"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/3e6b30fb-aed2-4e04-8733-3f1f5f63bf95/s2.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Hydra-Fay logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "SKIN GLOW",
+   "intro": [],
+   "products": [
+    {
+     "slug": "asta-glo",
+     "category": "beauty-hair-skin-nails",
+     "name": "Asta-Glo",
+     "image": {
+      "src": "/__l5e/assets-v1/03900d77-f488-4922-bccb-c4519104b1e8/s33.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Asta-Glo"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/8c308574-1876-42ea-8446-1945cb94a028/s3.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Asta-Glo logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "SKIN AND HAIR HEALTH",
+   "intro": [],
+   "products": [
+    {
+     "slug": "snowyte-mm",
+     "category": "beauty-hair-skin-nails",
+     "name": "Snowyte-MM",
+     "image": {
+      "src": "/__l5e/assets-v1/ba841d7b-e679-42c2-bf5e-5e40e68ce556/s22.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Snowyte-MM"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/308f7a70-fe64-4669-a47c-e53da00a5af1/s4.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Snowyte-MM logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "SKIN PIGMENTATION & GLOW",
+   "intro": [],
+   "products": [
+    {
+     "slug": "red-orange",
+     "category": "beauty-hair-skin-nails",
+     "name": "Red-Orange+",
+     "image": {
+      "src": "/__l5e/assets-v1/80ff51ea-5645-44cf-9ba0-809e7f3bf53d/s44.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Red-Orange+"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/bbf58004-8bb5-42ae-acd0-09288875215e/s6.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Red-Orange+ logo"
+     }
+    },
+    {
+     "slug": "skinglo-24",
+     "category": "beauty-hair-skin-nails",
+     "name": "Skinglo-24",
+     "image": {
+      "src": "/__l5e/assets-v1/4d0ab724-278a-40e5-b98a-0faf1a93ec06/s55.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Skinglo-24"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/a4ebd58b-51b8-4181-af82-0281c35e4fe3/s5.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Skinglo-24 logo"
+     }
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "title": "Partner With Us",
+  "text": "Partner with Crius Life Sciences to expand your product portfolio with **high-quality beauty and wellness supplements**, tailored to meet the growing demand for **advanced hair, skin, and nail nutrition**. Let us help you create a trusted brand that empowers individuals to look and feel their best."
+ }
+}

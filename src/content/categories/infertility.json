@@ -1,0 +1,158 @@
+{
+ "slug": "infertility",
+ "title": "Reproductive Health & Fertility Support",
+ "intro": [
+  "At Crius Life Sciences, we are committed to enhancing fertility, hormonal balance, and reproductive wellness through scientifically formulated nutraceutical solutions. Our private label offerings are designed to support individuals in improving reproductive function, optimizing hormonal health, and enhancing fertility outcomes for both men and women.",
+  "From boosting ovarian and sperm health to reducing oxidative stress and supporting hormonal equilibrium, our formulations integrate clinically validated ingredients to address key concerns related to infertility. Each supplement is backed by science, ensuring efficacy and safety while meeting global quality standards for superior reproductive health support.",
+  "Partner with Crius Life Sciences to expand your product portfolio with high-quality, evidence-based nutraceuticals for fertility and reproductive health. Let us help you develop a trusted brand that empowers individuals on their journey to parenthood with scientifically backed fertility solutions."
+ ],
+ "hero": {
+  "src": "/__l5e/assets-v1/69271e9d-0c9a-498b-b695-65addcc5f8e2/women-health-and-infertility-hero-img.webp",
+  "w": 1000,
+  "h": 1000,
+  "alt": "Reproductive Health & Fertility Support"
+ },
+ "groups": [
+  {
+   "label": "FEMALE FERTILITY",
+   "intro": [],
+   "products": [
+    {
+     "slug": "ferti-lc",
+     "category": "infertility",
+     "name": "Ferti-LC",
+     "image": {
+      "src": "/__l5e/assets-v1/94dd0e75-0c22-4aad-b525-05be88b40561/i4.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Ferti-LC"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/77ca28ad-c889-4f62-aff8-e07f2e3b0c18/il4.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Ferti-LC logo"
+     }
+    },
+    {
+     "slug": "ferti-pro",
+     "category": "infertility",
+     "name": "Ferti-Pro",
+     "image": {
+      "src": "/__l5e/assets-v1/9f3d830e-3157-44a4-8aca-274b6adc9ee7/i2.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Ferti-Pro"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/ecca8e7b-4131-455a-bef6-542a78ac5994/il1.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Ferti-Pro logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "MALE FERTILITY",
+   "intro": [],
+   "products": [
+    {
+     "slug": "ferti-lc",
+     "category": "infertility",
+     "name": "Ferti-LC",
+     "image": {
+      "src": "/__l5e/assets-v1/94dd0e75-0c22-4aad-b525-05be88b40561/i4.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Ferti-LC"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/77ca28ad-c889-4f62-aff8-e07f2e3b0c18/il4.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Ferti-LC logo"
+     }
+    },
+    {
+     "slug": "ferti-men",
+     "category": "infertility",
+     "name": "Ferti-Men",
+     "image": {
+      "src": "/__l5e/assets-v1/23c17a04-c1a7-4a00-bc49-b9e0bdd276cb/i1.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Ferti-Men"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/ae2904a4-27a8-4b54-8806-60dc43120f2d/il2.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Ferti-Men logo"
+     }
+    },
+    {
+     "slug": "ferti-omega",
+     "category": "infertility",
+     "name": "Ferti-Omega",
+     "image": {
+      "src": "/__l5e/assets-v1/7b0673e2-1834-4924-b02b-80320c12c67e/i3.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Ferti-Omega"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/4aac0e4e-82c7-44f0-b41f-9dd530df5514/il3.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Ferti-Omega logo"
+     }
+    },
+    {
+     "slug": "ubiq-vege",
+     "category": "infertility",
+     "name": "Ubiq Vege",
+     "image": {
+      "src": "/__l5e/assets-v1/3b379163-2f20-4c06-ab58-3f5948e44a71/i5.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Ubiq Vege"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/30146a0d-a2f8-43d8-8df6-68c8c835ddf4/il6.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Ubiq Vege logo"
+     }
+    }
+   ]
+  },
+  {
+   "label": "MALE VIGOUR AND VITALITY",
+   "intro": [],
+   "products": [
+    {
+     "slug": "testosterone",
+     "category": "infertility",
+     "name": "Testosterone",
+     "image": {
+      "src": "/__l5e/assets-v1/e62769b8-824d-451b-a579-0856f1bc9a6a/i6.webp",
+      "w": 440,
+      "h": 700,
+      "alt": "Testosterone"
+     },
+     "logo": {
+      "src": "/__l5e/assets-v1/05bf8ffd-3905-4cc2-883e-185de5b8cfa7/il5.png",
+      "w": 300,
+      "h": 100,
+      "alt": "Testosterone logo"
+     }
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "title": "Whether you're targeting specific therapeutic needs or enhancing general well-being,",
+  "text": "Crius provides products that are validated by science and crafted with care."
+ }
+}
