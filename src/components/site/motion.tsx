@@ -31,7 +31,7 @@ function num(value: string | undefined, fallback: number): number {
  * One gsap.context per page keeps ScrollTriggers from leaking across routes.
  */
 export function initPageMotion(root: HTMLElement): () => void {
-  const wide = window.matchMedia("(min-width: 768px)").matches;
+  const wide = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
   const blur = (px: number) => (wide ? `blur(${px}px)` : "blur(0px)");
 
   const ctx = gsap.context(() => {
@@ -246,7 +246,7 @@ export function RevealImage({
 }) {
   return (
     <div className={cn("relative overflow-hidden", className)} data-img-reveal="" data-delay={delay}>
-      <div className={cn("size-full", parallax ? "scale-[1.16]" : undefined)} data-parallax={parallax}>
+      <div className={cn("size-full", parallax ? "scale-[1.16]" : undefined)} data-parallax={parallax || undefined}>
         <img
           src={image.src}
           alt={image.alt}

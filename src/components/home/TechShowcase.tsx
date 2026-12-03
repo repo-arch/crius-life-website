@@ -1,66 +1,43 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import { useLayoutEffect, useRef } from "react";
-import { gsap, motionEnabled, Split } from "@/components/site/motion";
-import { pauseScroll, resumeScroll } from "@/components/site/SmoothScroll";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motionEnabled, Split } from "@/components/site/motion";
 import { ButtonLink, Eyebrow } from "@/components/site/ui";
 import { technologies } from "@/content/site";
 
-/**
- * Desktop with motion: the section pins and vertical scroll drives the track sideways.
- * Phones, tablets and reduced motion: the same track is a native swipeable, snap-scrolling row.
- */
+/** Native horizontal carousel; vertical document scrolling is never pinned. */
 export function TechShowcase() {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
-  useLayoutEffect(() => {
-    const el = section.current;
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
     const row = track.current;
-    if (!el || !row || !motionEnabled()) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const distance = () => Math.max(0, row.scrollWidth - window.innerWidth);
-      const tween = gsap.to(row, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
-          },
-        },
-      });
-
-      // Keyboard users: bring a focused panel into view by scrolling the page to its position.
-      const onFocus = (event: FocusEvent) => {
-        const st = tween.scrollTrigger;
-        const panel = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-panel]");
-        if (!st || !panel || distance() === 0) return;
-        const centred = panel.offsetLeft - (window.innerWidth - panel.offsetWidth) / 2;
-        const progress = Math.min(1, Math.max(0, centred / distance()));
-        pauseScroll();
-        window.scrollTo({ top: st.start + progress * (st.end - st.start) });
-        resumeScroll();
-      };
-      row.addEventListener("focusin", onFocus);
-      return () => row.removeEventListener("focusin", onFocus);
-    });
-
-    return () => mm.revert();
+    if (!row) return;
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      const value = max > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max)) : 1;
+      setProgress(value);
+      if (bar.current) bar.current.style.transform = `scaleX(${value})`;
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    row.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => { observer.disconnect(); row.removeEventListener("scroll", update); };
   }, []);
+  const move = (direction: number) => {
+    const row = track.current;
+    const panel = row?.querySelector<HTMLElement>("[data-panel]");
+    if (!row || !panel) return;
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 20;
+    row.scrollBy({ left: direction * (panel.offsetWidth + gap), behavior: motionEnabled() ? "smooth" : "auto" });
+  };
 
   return (
     <section ref={section} className="tone-dark overflow-hidden" aria-labelledby="tech-heading">
-      <div className="flex flex-col justify-center py-20 lg:h-screen lg:min-h-[44rem] lg:py-0">
+      <div className="flex flex-col justify-center py-20 lg:py-28">
         <div className="shell flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Innovative Technologies</Eyebrow>
@@ -80,8 +57,8 @@ export function TechShowcase() {
           ref={track}
           tabIndex={0}
           role="group"
-          aria-label="Technologies, scroll sideways to see all twelve"
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pl-shell pr-[clamp(1.25rem,4vw,3rem)] pb-2 scroll-pl-5 motion-safe:lg:w-max motion-safe:lg:snap-none motion-safe:lg:overflow-visible motion-safe:lg:pr-[12vw] lg:gap-8"
+          aria-label="Technologies, scroll sideways or use the navigation buttons"
+          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pl-shell pr-[clamp(1.25rem,4vw,3rem)] pb-2 scroll-pl-5 lg:pr-[12vw] lg:gap-8"
         >
           {technologies.map((t, i) => (
             <article
@@ -126,7 +103,7 @@ export function TechShowcase() {
           ))}
         </div>
 
-        <div className="shell mt-10 hidden motion-safe:lg:block" aria-hidden="true">
+        <div className="shell mt-10"><div className="mb-5 flex justify-end gap-3"><button type="button" aria-label="Previous technology" disabled={progress < 0.005} onClick={() => move(-1)} className="rounded-full border border-border p-3 transition-colors hover:bg-primary hover:text-charcoal disabled:opacity-30"><ChevronLeft /></button><button type="button" aria-label="Next technology" disabled={progress > 0.995} onClick={() => move(1)} className="rounded-full border border-border p-3 transition-colors hover:bg-primary hover:text-charcoal disabled:opacity-30"><ChevronRight /></button></div>
           <span className="block h-px w-full bg-border">
             <span ref={bar} className="block h-px origin-left scale-x-0 bg-primary" />
           </span>
