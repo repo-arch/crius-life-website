@@ -1,0 +1,314 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-raised: var(--charcoal-raised);
+  --color-on-charcoal: var(--on-charcoal);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-blue: var(--brand-blue);
+  --color-surface: var(--surface);
+  --color-frame: var(--frame);
+}
+
+/* Crius brand tokens, taken from the live site's global styles:
+   primary #11001D, text #52515D, accent #EF5527, light #EBEEF4, peach #FFDACF. */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.001 286.4);
+  --foreground: oklch(0.137 0.069 309.9);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.137 0.069 309.9);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.137 0.069 309.9);
+  --primary: oklch(0.652 0.198 36.4);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.949 0.009 264.5);
+  --secondary-foreground: oklch(0.137 0.069 309.9);
+  --muted: oklch(0.949 0.009 264.5);
+  --muted-foreground: oklch(0.44 0.02 289.4);
+  --accent: oklch(0.916 0.044 37.2);
+  --accent-foreground: oklch(0.137 0.069 309.9);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.885 0.01 280);
+  --input: oklch(0.82 0.012 280);
+  --ring: oklch(0.652 0.198 36.4);
+  --surface: oklch(0.949 0.009 264.5);
+  --frame: oklch(1 0 0);
+  --charcoal: oklch(0.216 0.008 297.2);
+  --charcoal-raised: oklch(0.259 0.009 294.9);
+  --on-charcoal: oklch(0.97 0.004 286);
+  --brand-teal: oklch(0.67 0.133 169.6);
+  --brand-amber: oklch(0.78 0.163 70.1);
+  --brand-blue: oklch(0.74 0.13 225);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --glow-hero:
+    radial-gradient(55% 60% at 72% 38%, color-mix(in oklab, var(--brand-teal) 20%, transparent), transparent 70%),
+    radial-gradient(45% 50% at 92% 82%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%);
+  --gradient-brand: linear-gradient(90deg, var(--brand-teal), var(--brand-amber), var(--primary));
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* A dark charcoal section: re-points the semantic tokens so every component inside adapts. */
+@utility tone-dark {
+  --background: var(--charcoal);
+  --foreground: var(--on-charcoal);
+  --muted: var(--charcoal-raised);
+  --muted-foreground: oklch(0.76 0.014 293);
+  --border: oklch(0.34 0.012 292);
+  --input: oklch(0.42 0.012 292);
+  --surface: var(--charcoal-raised);
+  --card: var(--charcoal-raised);
+  --card-foreground: var(--on-charcoal);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@utility tone-mist {
+  --background: var(--secondary);
+  --surface: oklch(1 0 0);
+  background-color: var(--background);
+}
+
+@utility bg-glow-hero {
+  background-image: var(--glow-hero);
+}
+
+@utility bg-brand-line {
+  background-image: var(--gradient-brand);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility pl-shell {
+  padding-left: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 82rem) / 2 + clamp(1.25rem, 4vw, 3rem)));
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+@utility display {
+  font-size: clamp(2.125rem, 1.3rem + 3vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+@utility h-section {
+  font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.625rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+@utility h-sub {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+@utility lede {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Animated underline for text links. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible,
+  &[data-status="active"] {
+    background-size: 100% 1px;
+  }
+}
+
+.split-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-i {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Initial states exist only when the pre-paint script confirmed motion is welcome
+   (html.js-motion). Without it — reduced motion or no JS — everything is simply visible. */
+html.js-motion [data-reveal],
+html.js-motion [data-reveal-group] > * {
+  opacity: 0;
+}
+html.js-motion [data-split] .split-i {
+  transform: translateY(105%);
+  opacity: 0;
+}
+html.js-motion [data-img-reveal] {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Route transitions (View Transitions API): a short cross-fade with a slight rise. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out 0.28s ease both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.5s var(--ease-out-expo) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
