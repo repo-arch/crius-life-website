@@ -155,6 +155,7 @@ function MenuOverlay({ onNavigate }: { onNavigate: () => void }) {
 export function Header() {
   const { scrolled, hidden } = useHeaderState();
   const [open, setOpen] = useState(false);
+  const onHome = typeof window !== "undefined" && window.location.pathname === "/";
 
   useEffect(() => {
     if (open) pauseScroll();
@@ -165,8 +166,8 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 text-on-charcoal transition-[transform,background-color,border-color] duration-500 ease-out",
-        scrolled ? "border-b border-on-charcoal/10 bg-charcoal/85 backdrop-blur-md" : "border-b border-transparent bg-transparent",
-        hidden && !open ? "-translate-y-full" : "translate-y-0",
+        scrolled ? "border-b border-on-charcoal/10 bg-charcoal/90 backdrop-blur-md" : onHome ? "border-b border-on-charcoal/10 bg-[#090b0e]/70 backdrop-blur-sm" : "border-b border-transparent bg-transparent",
+        hidden && !open && !onHome ? "-translate-y-full" : "translate-y-0",
       )}
     >
       <div className="shell flex h-20 items-center justify-between gap-6">
