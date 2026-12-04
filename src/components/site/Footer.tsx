@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <Link to="/" aria-label="Crius Group home" className="inline-block">
             <img
-              src={media.logoWhite.src}
+              src="https://criuslife.com/wp-content/uploads/2024/09/crius-logo-white.png"
               alt="Crius Group"
               width={media.logoWhite.w}
               height={media.logoWhite.h}

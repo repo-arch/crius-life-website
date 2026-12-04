@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Mail, Minus, Plus } from "lucide-react";
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Page } from "@/components/site/motion";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Page, gsap, ScrollTrigger, motionEnabled } from "@/components/site/motion";
 import { accreditations, chairmanMessage, companies, company, leaders, media, regions, technologies, whyUs } from "@/content/site";
-import { accreditationImages, clientImages, facilityImages, globalMapImage, groupLogos, technologyImages } from "./homeAssets";
+import { accreditationImages, clientImages, facilityImages, globalMapImage, groupLogos, productImages, technologyImages } from "./homeAssets";
 
 const questions = [
   {
@@ -93,14 +93,82 @@ function Enquiry() {
 
 export function CriusHomepage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const serviceStage = useRef<HTMLDivElement>(null);
+  const serviceTrack = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!motionEnabled() || !window.matchMedia("(min-width: 1024px)").matches) return;
+    const stage = serviceStage.current;
+    const track = serviceTrack.current;
+    if (!stage || !track) return;
+    const travel = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
+    const ctx = gsap.context(() => {
+      gsap.to(track, {
+        x: () => -travel(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: stage,
+          start: "top top",
+          end: () => `+=${travel()}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
+    }, stage);
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onResize, { once: true });
+    return () => { window.removeEventListener("load", onResize); ctx.revert(); };
+  }, []);
   return <Page><div className="crius-home">
-    <section className="ch-hero" aria-labelledby="hero-title"><div className="ch-hero-picture"><img src={facilityImages[0]} alt="Crius group facility" fetchPriority="high" /></div><div className="ch-hero-grain" /><div className="ch-shell ch-hero-content"><SectionLabel>Crius Lifesciences · India</SectionLabel><h1 id="hero-title">Science moves.<br /><em>We move with it.</em></h1><div className="ch-hero-bottom"><div><p className="ch-hero-overline">CRAMS · Contract Research and Manufacturing Services</p><p>Accelerating drug development with scalable, compliant, end-to-end solutions.</p><a href="#enquiry" className="ch-pill">Connect with us <ArrowUpRight size={18} /></a></div><a href="#introduction" className="ch-scroll" aria-label="Scroll to introduction">Scroll to explore <ArrowDown size={18} /></a></div></div><div className="ch-hero-index">01 / CRIUS</div></section>
+    <section className="ch-hero" aria-labelledby="hero-title">
+      <div className="ch-shell ch-hero-grid">
+        <div className="ch-hero-copy">
+          <SectionLabel>Crius Lifesciences · India</SectionLabel>
+          <p className="ch-hero-kicker">Research. Manufacture. Deliver.</p>
+          <h1 id="hero-title">From idea<br />to <em>impact.</em></h1>
+          <p className="ch-hero-overline">CRAMS · Contract Research and Manufacturing Services</p>
+          <p className="ch-hero-description">Accelerating drug development with scalable, compliant, end-to-end solutions.</p>
+          <a href="#enquiry" className="ch-pill">Connect with us <ArrowUpRight size={18} /></a>
+        </div>
+        <div className="ch-hero-products" aria-label="Crius private label products">
+          <div className="ch-hero-main-product" data-img-reveal=""><img src={productImages[0]} alt="Crius private label product" fetchPriority="high" /></div>
+          <div className="ch-hero-floating ch-hero-floating-one" data-reveal=""><img src={productImages[1]} alt="Crius supplement product" /></div>
+          <div className="ch-hero-floating ch-hero-floating-two" data-reveal=""><img src={productImages[2]} alt="Crius vitamins product" /></div>
+          <span className="ch-hero-vertical">CRIUS LIFE SCIENCES / CRAMS</span>
+        </div>
+      </div>
+      <div className="ch-shell ch-hero-foot"><span>From concept to commercialization</span><a href="#introduction">Scroll to explore <ArrowDown size={17} /></a></div>
+    </section>
 
-    <section id="introduction" className="ch-section ch-intro"><div className="ch-shell"><div className="ch-intro-heading" data-reveal=""><SectionLabel>A few words about us</SectionLabel><h2>From concept<br />to <em>commercialization.</em></h2><p>Crius brings together research, formulation, manufacturing, and packaging to support products through development and delivery.</p></div><div className="ch-intro-media"><figure data-img-reveal=""><img src={facilityImages[1]} alt="Crius group manufacturing facility" loading="lazy" /><figcaption>Research, development and manufacturing</figcaption></figure><div className="ch-intro-details" data-reveal=""><p>Driving innovation through Contract Research and Manufacturing Services, with quality, compliance, and custom solutions at scale.</p><ul><li><span>01</span> Research & Development</li><li><span>02</span> Production & Packaging</li><li><span>03</span> Quality Control</li><li><span>04</span> Supply Chain Management</li></ul></div></div></div></section>
+    <section id="introduction" className="ch-section ch-intro" aria-labelledby="intro-title">
+      <div className="ch-shell">
+        <div className="ch-intro-heading" data-reveal=""><SectionLabel>A few words about us</SectionLabel><h2 id="intro-title">A partner for research,<br />formulation and <em>manufacturing.</em></h2></div>
+        <div className="ch-highlights" data-reveal="">
+          <article className="ch-highlight-card ch-highlight-small"><span>01 / RESEARCH</span><h3>Research & Development</h3><p>From concept to formulation, we partner with clients to turn ideas into market-ready solutions.</p><ArrowUpRight size={22} /></article>
+          <article className="ch-highlight-card ch-highlight-image"><img src={facilityImages[0]} alt="Crius group manufacturing facility" loading="lazy" /><div><span>02 / MANUFACTURING</span><h3>Production & Packaging</h3></div></article>
+          <article className="ch-highlight-card ch-highlight-small"><span>03 / GLOBAL REACH</span><h3>Across regions.</h3><p>Customers across the USA, Europe, Middle East, Latin America, South East Asia and Africa.</p><ArrowUpRight size={22} /></article>
+        </div>
+        <div className="ch-intro-statement" data-reveal=""><h3>From concept to commercialization through quality, compliance and custom solutions at scale.</h3><p>Crius brings together research, formulation, manufacturing and packaging to support products through development and delivery.</p></div>
+        <div className="ch-intro-product" data-img-reveal=""><img src={productImages[3]} alt="Crius private label supplement" loading="lazy" /></div>
+      </div>
+    </section>
 
     <TechGallery />
 
-    <section className="ch-section ch-services" id="services"><div className="ch-shell"><div className="ch-section-head" data-reveal=""><div><SectionLabel>What we do</SectionLabel><h2>From development<br />to <em>delivery.</em></h2></div><p className="ch-section-side">From initial formulation through manufacturing and supply, explore the capabilities described by Crius.</p></div><div className="ch-service-list">{serviceItems.map((s, i) => <article className="ch-service" key={s.title}><div className="ch-service-media" data-img-reveal=""><img src={s.image.src} alt={s.image.alt} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = facilityImages[i % facilityImages.length] ?? ""; }} /></div><div className="ch-service-info" data-reveal=""><span>0{i + 1} / {String(serviceItems.length).padStart(2, "0")}</span><h3>{s.title}</h3><p>{s.text}</p><a href="#enquiry">Discuss your project <ArrowUpRight size={16} /></a></div></article>)}</div></div></section>
+    <section className="ch-section ch-services" id="services" aria-labelledby="services-title">
+      <div className="ch-shell ch-services-heading" data-reveal=""><SectionLabel>Best services</SectionLabel><h2 id="services-title">What we offer.</h2></div>
+      <div ref={serviceStage} className="ch-services-stage">
+        <div className="ch-services-watermark" aria-hidden="true">CRIUS</div>
+        <div ref={serviceTrack} className="ch-services-track">
+          {serviceItems.map((service, i) => <article className="ch-service" key={service.title}>
+            <div className="ch-service-info"><span>Service {String(i + 1).padStart(2, "0")}</span><h3>{service.title}</h3><p>{service.text}</p><a href="#enquiry" aria-label={`Discuss ${service.title}`}><ArrowUpRight size={20} /></a></div>
+            <div className="ch-service-media"><img src={service.image.src} alt={service.image.alt} loading="lazy" onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = facilityImages[i % facilityImages.length] ?? ""; }} /></div>
+          </article>)}
+        </div>
+      </div>
+      <div className="ch-shell ch-services-outro">Research. Manufacturing. Quality. Delivery.</div>
+    </section>
 
     <section className="ch-leader ch-section" id="leadership"><div className="ch-shell ch-leader-grid"><div className="ch-leader-image" data-img-reveal=""><img src="https://criuslife.com/wp-content/uploads/2025/02/chairman-img.webp" alt={leaders[0]?.image.alt ?? "Mr. Venkata Subbarao Chinni"} loading="lazy" /></div><div className="ch-leader-copy" data-reveal=""><SectionLabel>A message from our leadership</SectionLabel><h2>“{chairmanMessage.quote}”</h2><p>{chairmanMessage.text}</p><div className="ch-signature"><strong>{leaders[0]?.name}</strong><span>{leaders[0]?.role}</span></div></div></div></section>
 
@@ -112,7 +180,7 @@ export function CriusHomepage() {
 
     <Enquiry />
 
-    <section className="ch-section ch-faq" id="faq"><div className="ch-shell ch-faq-grid"><div data-reveal=""><SectionLabel>Questions & answers</SectionLabel><h2>Good questions.<br /><em>Clear answers.</em></h2></div><div className="ch-faq-list">{questions.map((item, i) => <div className="ch-faq-item" key={item.question} data-reveal=""><button type="button" aria-expanded={openFaq === i} aria-controls={`ch-faq-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}><span>{String(i + 1).padStart(2, "0")}</span>{item.question}{openFaq === i ? <Minus size={19} /> : <Plus size={19} />}</button><div id={`ch-faq-${i}`} hidden={openFaq !== i}><p>{item.answer}</p></div></div>)}</div></div></section>
+    <section className="ch-section ch-faq" id="faq"><div className="ch-shell ch-faq-grid"><div data-reveal=""><SectionLabel>Questions & answers</SectionLabel><h2>Frequently asked<br />questions.</h2><div className="ch-faq-photo" data-img-reveal=""><img src={facilityImages[2]} alt="Crius group research and development facility" loading="lazy" /></div></div><div className="ch-faq-list">{questions.map((item, i) => <div className="ch-faq-item" key={item.question} data-reveal=""><button type="button" aria-expanded={openFaq === i} aria-controls={`ch-faq-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}><span>{String(i + 1).padStart(2, "0")}</span>{item.question}{openFaq === i ? <Minus size={19} /> : <Plus size={19} />}</button><div id={`ch-faq-${i}`} hidden={openFaq !== i}><p>{item.answer}</p></div></div>)}</div></div></section>
 
     <section className="ch-section ch-clients" id="clients"><div className="ch-shell" data-reveal=""><SectionLabel>Our clients</SectionLabel><h2>In good <em>company.</em></h2><p>Client logos shown on the Crius website.</p></div><div className="ch-client-mask"><div className="ch-client-track">{[0, 1].map(loop => <div className="ch-client-set" key={loop} aria-hidden={loop === 1}>{media.clients.map((logo, i) => <div className="ch-client-logo" key={`${loop}-${i}`}><img src={clientImages[i] ?? logo.src} alt={loop === 0 ? `Crius client logo ${i + 1}` : ""} loading="lazy" width={logo.w} height={logo.h} /></div>)}</div>)}</div></div></section>
   </div></Page>;

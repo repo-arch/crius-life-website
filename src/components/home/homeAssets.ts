@@ -9,12 +9,15 @@ export const facilityImages = [
 ];
 export const groupLogos = ["crius-ls.webp", "chimax.webp", "welzo.webp", "chiros.webp"].map((file) => `${uploads}2025/02/${file}`);
 export const technologyImages: Record<string, string> = {
-  "liposomal-technology": `${uploads}2025/02/Liposomal-Technology-img.webp`,
+  "liposomal-technology": `${uploads}2025/06/Liposomal-Technologynew.jpg`,
   "vege-softgels": `${uploads}2025/02/Vege-Softgels-img.webp`,
+  "enteric-coated-softgels": `${uploads}2025/02/Enteric-Coated-Softgels-img.webp`,
   "chewable-softgels": `${uploads}2025/02/Chewable-Softgels-img.webp`,
   "mouth-melt-sachets": `${uploads}2025/02/Mouth-Melt-Sachet-img.webp`,
-  "effervescent-sachets": `${uploads}2025/02/Effervescent-Sachet-img.webp`,
-  "gummies": `${uploads}2025/02/Gummies-img.webp`,
+  "effervescent-sachets": `${uploads}2025/07/Effervescent.jpg`,
+  "chewing-gums": `${uploads}2025/02/Chewing-Gums-img.webp`,
+  "gummies": `${uploads}2025/06/Gummies.webp`,
+  "bi-layer-tablets": `${uploads}2025/02/Bi%E2%80%93Layer-Tablets-img-1.webp`,
   "acti-fiz-instant-hydration-nutrient-delivery": `${uploads}2025/02/ActiFiz-img.webp`,
   "premixes": `${uploads}2025/02/Premixes-img-1.webp`,
   "liquid-filled-capsules": `${uploads}2025/02/Liquid-Filled-Capsules-img-1.webp`,
@@ -55,3 +58,11 @@ export const clientImages = [
   "ZYDUSLIFE.NS_BIG-d6d82914-1024x558-1.png",
 ].map((file) => `${uploads}2025/03/${file}`);
 export const globalMapImage = `${uploads}2025/05/world-map-NEW.webp`;
+export const criusWhiteLogo = `${uploads}2024/09/crius-logo-white.png`;
+export const productImages = [
+  `${uploads}2025/03/W8.webp`,
+  `${uploads}2025/03/W2.webp`,
+  `${uploads}2025/03/vitamins3.webp`,
+  `${uploads}2025/03/vitamins-1.webp`,
+  `${uploads}2025/03/K6.webp`,
+];

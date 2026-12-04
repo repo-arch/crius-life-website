@@ -61,7 +61,7 @@ function MenuOverlay({ onNavigate }: { onNavigate: () => void }) {
     <div ref={ref} className="tone-dark flex h-full flex-col overflow-y-auto" data-lenis-prevent="">
       <div className="shell flex h-20 shrink-0 items-center justify-between">
         <Link to="/" onClick={onNavigate} aria-label="Crius Group home">
-          <img src={media.logoWhite.src} alt="Crius Group" width={media.logoWhite.w} height={media.logoWhite.h} className="h-12 w-auto" />
+          <img src="https://criuslife.com/wp-content/uploads/2024/09/crius-logo-white.png" alt="Crius Group" width={media.logoWhite.w} height={media.logoWhite.h} className="h-12 w-auto" />
         </Link>
         <Dialog.Close className="inline-flex items-center gap-2 rounded-full border border-on-charcoal/30 px-4 py-2 text-sm text-on-charcoal transition-colors hover:bg-on-charcoal hover:text-charcoal">
           <X aria-hidden="true" className="size-4" /> Close
@@ -173,7 +173,7 @@ export function Header() {
       <div className="shell flex h-20 items-center justify-between gap-6">
         <Link to="/" aria-label="Crius Group home" className="shrink-0">
           <img
-            src={media.logoWhite.src}
+            src="https://criuslife.com/wp-content/uploads/2024/09/crius-logo-white.png"
             alt="Crius Group"
             width={media.logoWhite.w}
             height={media.logoWhite.h}
@@ -183,24 +183,23 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-7 text-[0.9375rem]">
-            {primaryNav.map((item) => (
+            {onHome ? [
+              { href: "#introduction", label: "About Us" },
+              { href: "#technologies", label: "Technologies" },
+              { href: "#services", label: "Services" },
+              { href: "#group", label: "Our Group" },
+              { href: "#accreditations", label: "Accreditations" },
+              { href: "#enquiry", label: "Contact Us" },
+            ].map((item) => <li key={item.href}><a href={item.href} className="link-line py-1 text-on-charcoal/85 hover:text-on-charcoal">{item.label}</a></li>) : primaryNav.map((item) => (
               <li key={item.to}>
-                <Link
-                  to={item.to}
-                  activeOptions={{ exact: item.to === "/home/about-us" }}
-                  className="link-line py-1 text-on-charcoal/85 transition-colors hover:text-on-charcoal data-[status=active]:text-on-charcoal"
-                >
-                  {item.label}
-                </Link>
+                <Link to={item.to} activeOptions={{ exact: item.to === "/home/about-us" }} className="link-line py-1 text-on-charcoal/85 transition-colors hover:text-on-charcoal data-[status=active]:text-on-charcoal">{item.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-3">
-          <ButtonLink to="/home/contact-us" className="hidden px-5 py-2.5 sm:inline-flex">
-            Contact Us
-          </ButtonLink>
+          {onHome ? <a href="#enquiry" className="hidden rounded-full border border-on-charcoal/60 px-6 py-2.5 text-sm text-on-charcoal transition-colors hover:bg-on-charcoal hover:text-charcoal sm:inline-flex">Enquire</a> : <ButtonLink to="/home/contact-us" className="hidden px-5 py-2.5 sm:inline-flex">Contact Us</ButtonLink>}
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger className="inline-flex items-center gap-2 rounded-full border border-on-charcoal/30 px-4 py-2.5 text-sm text-on-charcoal transition-colors hover:bg-on-charcoal hover:text-charcoal">
               <Menu aria-hidden="true" className="size-4" /> Menu
