@@ -741,8 +741,7 @@ body{background:#f4f2ed}
   .home-page .innovation-heading {margin-bottom:38px}
 }
 
-/* Six focused technologies: compact editorial spacing and a single smooth
-   expansion instead of a large paginated gallery. */
+/* Two compact sets of six technologies, with smooth expansion within each set. */
 .home-page .crius-technologies {padding-top:78px;padding-bottom:82px}
 .home-page .tech-heading {margin-bottom:38px;gap:42px}
 .home-page .tech-title h2 {font-size:clamp(34px,3.2vw,44px);line-height:1.12;max-width:520px}
