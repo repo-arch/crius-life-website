@@ -47,7 +47,7 @@ function DrivingInnovationSection() {
       <span className="innovation-card-content"><span className="innovation-card-icon" aria-hidden="true">{["✦", "◎", "◷", "⌬"][i]}</span><span className="innovation-stat-number"><span className="innovation-counter" data-target={stat.value}>0</span>{stat.suffix}</span><span className="innovation-stat-label">{stat.label}</span></span>
       <span className="innovation-card-images" aria-hidden="true"><span className="innovation-image-small"><img src={stat.images[0]} alt="" loading="lazy"/></span><span className="innovation-image-large"><img src={stat.images[1]} alt="" loading="lazy"/></span></span>
     </button>)}</div>
-    <div className="innovation-description"><h3>From concept to commercialization through cutting-edge Contract Research and Manufacturing Services.</h3><p>We deliver quality, compliance, and custom solutions at scale, helping bring innovative health and wellness products to life.</p><a className="innovation-about-button" href="https://criuslife.com/home/about-us/">More About Us <span aria-hidden="true">↗</span></a></div>
+    <div className="innovation-description"><h3>From concept to commercialization through cutting-edge Contract Research and Manufacturing Services.</h3><p>We deliver quality, compliance, and custom solutions at scale, helping bring innovative health and wellness products to life.</p><a className="innovation-about-button" href={`${SITE_BASE}about-us/`}>More About Us <span aria-hidden="true">↗</span></a></div>
   </div></section>;
 }
 
