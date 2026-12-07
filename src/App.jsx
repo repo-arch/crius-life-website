@@ -100,7 +100,7 @@ function TechnologyAccordionSection() {
     <div className="tech-page-frame" key={`${cardsPerPage}-${page}`}><div className="tech-accordion" id="technologyAccordion" onTouchStart={(event) => setTouchStart(event.changedTouches[0].clientX)} onTouchEnd={(event) => { if (touchStart === null) return; const distance = touchStart - event.changedTouches[0].clientX; if (distance > 55) moveTechnology(1); else if (distance < -55) moveTechnology(-1); setTouchStart(null); }}>
       {visibleTechnologies.map((technology, index) => <article key={technology.name} className={`tech-card${active === page * cardsPerPage + index ? " is-active" : ""}`} tabIndex={0} aria-label={technology.name} aria-expanded={active === page * cardsPerPage + index} onMouseEnter={() => matchMedia("(hover: hover)").matches && setActive(page * cardsPerPage + index)} onFocus={() => setActive(page * cardsPerPage + index)} onClick={() => setActive(page * cardsPerPage + index)} onKeyDown={(event) => handleKeyDown(event, index)}>
         <div className="tech-card-image"><img src={technology.image} alt={technology.description} loading={index === 0 ? "eager" : "lazy"}/></div>
-        <a className="tech-card-arrow" href={technology.link} tabIndex={active === page * cardsPerPage + index ? 0 : -1} aria-label={`Read about ${technology.name}`} onClick={(event) => event.stopPropagation()}>↗</a>
+        <a className="tech-card-arrow" href={technology.link} tabIndex={active === page * cardsPerPage + index ? 0 : -1} aria-label={`Read about ${technology.name}`} onClick={(event) => event.stopPropagation()}><span aria-hidden="true">→</span></a>
         <div className="tech-card-content"><h3>{technology.name}</h3><p>{technology.description}</p></div>
       </article>)}
     </div></div>

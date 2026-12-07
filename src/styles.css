@@ -749,6 +749,7 @@ body{background:#f4f2ed}
 .home-page .tech-description p {font-size:14px;line-height:1.72;max-width:410px}
 .home-page .tech-accordion {height:390px;gap:12px}
 .home-page .tech-card {transition:flex-grow .88s cubic-bezier(.22,1,.36,1),box-shadow .55s ease}
+.home-page .tech-card-arrow span {display:block;transform:rotate(-45deg)}
 .home-page .tech-card.is-active {flex-grow:3.5}
 .home-page .tech-card-image img {transition:transform 1.05s cubic-bezier(.22,1,.36,1),padding 1.05s cubic-bezier(.22,1,.36,1)}
 .home-page .tech-card-content {padding:58px 18px 18px;transition:opacity .55s ease,transform .78s cubic-bezier(.22,1,.36,1),visibility .55s}
