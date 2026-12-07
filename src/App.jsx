@@ -58,18 +58,11 @@ const technologies = [
   { name: "Chewable Softgels", description: "These softgels have a soft, chewable outer shell with a liquid or semi-solid core, offering a delicious and easy-to-consume alternative to regular softgels.", image: asset("/images/technologies/chewable-softgels.webp"), link: "https://criuslife.com/innovative-technologies/chewable-softgels/" },
   { name: "Mouth Melt Sachet", description: "These sachets contain fine granules that dissolve instantly on the tongue, allowing direct absorption through oral mucosa.", image: asset("/images/technologies/mouth-melt-sachet.webp"), link: "https://criuslife.com/innovative-technologies/mouth-melt-sachets/" },
   { name: "Effervescent Sachet", description: "Effervescent sachets dissolve in water to create a refreshing, fizzy drink that improves nutrient solubility and absorption—ideal for fast, effective hydration and delivery.", image: asset("/images/technologies/effervescent-sachet.webp"), link: "https://criuslife.com/innovative-technologies/effervescent-sachets/" },
-  { name: "Chewing Gums", description: "Active ingredients are released as the gum is chewed, providing gradual absorption through the buccal mucosa.", image: asset("/images/technologies/chewing-gums.webp"), link: "https://criuslife.com/innovative-technologies/chewing-gums/" },
-  { name: "Gummies", description: "Gummies provide a flavored, chewable supplement, making daily nutrition enjoyable.", image: asset("/images/technologies/gummies.webp"), link: "https://criuslife.com/innovative-technologies/gummies/" },
-  { name: "Bi – Layer Tablets", description: "Bi-layer tablets combine immediate and sustained-release formulations, delivering fast and prolonged effects.", image: asset("/images/technologies/bi-layer-tablets.webp"), link: "https://criuslife.com/innovative-technologies/bi-layer-tablets/" },
-  { name: "Acti Fiz", description: "Acti Fiz products are effervescent tablets or sachets that dissolve quickly in water, releasing active ingredients in a fizzy solution that aids in faster nutrient absorption.", image: asset("/images/technologies/acti-fiz.webp"), link: "https://criuslife.com/innovative-technologies/acti-fiz-instant-hydration-nutrient-delivery/" },
-  { name: "Premixes", description: "Premixes are pre-formulated nutrient blends that combine essential vitamins, minerals, and other active ingredients into one easy-to-use product for food and beverage manufacturing or direct consumer use.", image: asset("/images/technologies/premixes.webp"), link: "https://criuslife.com/innovative-technologies/premixes/" },
-  { name: "Liquid Filled Capsules", description: "Liquid-filled capsules offer better solubility and absorption than traditional powder-filled capsules.", image: asset("/images/technologies/liquid-filled-capsules.webp"), link: "https://criuslife.com/innovative-technologies/liquid-filled-capsules/" },
 ];
 
 function TechnologyAccordionSection() {
   const [active, setActive] = useState(0);
-  const [page, setPage] = useState(0);
-  const [cardsPerPage, setCardsPerPage] = useState(() => window.innerWidth <= 767 ? 3 : window.innerWidth <= 1024 ? 4 : 5);
+  const [cardsPerPage, setCardsPerPage] = useState(() => window.innerWidth <= 767 ? 2 : window.innerWidth <= 1024 ? 3 : 6);
   const [touchStart, setTouchStart] = useState(null);
   const sectionRef = useRef(null);
   useEffect(() => {
@@ -89,33 +82,29 @@ function TechnologyAccordionSection() {
   }, []);
   useEffect(() => {
     const updateCardsPerPage = () => {
-      const nextCardsPerPage = window.innerWidth <= 767 ? 3 : window.innerWidth <= 1024 ? 4 : 5;
+      const nextCardsPerPage = window.innerWidth <= 767 ? 2 : window.innerWidth <= 1024 ? 3 : 6;
       setCardsPerPage(nextCardsPerPage);
-      setPage((current) => Math.min(current, Math.ceil(technologies.length / nextCardsPerPage) - 1));
     };
     window.addEventListener("resize", updateCardsPerPage);
     return () => window.removeEventListener("resize", updateCardsPerPage);
   }, []);
-  const pageCount = Math.ceil(technologies.length / cardsPerPage);
+  const page = Math.floor(active / cardsPerPage);
   const visibleTechnologies = technologies.slice(page * cardsPerPage, (page + 1) * cardsPerPage);
-  const movePage = (direction) => {
-    setPage((current) => Math.max(0, Math.min(pageCount - 1, current + direction)));
-    setActive(0);
-  };
+  const moveTechnology = (direction) => setActive((current) => Math.max(0, Math.min(technologies.length - 1, current + direction)));
   const handleKeyDown = (event, index) => {
-    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActive(index); }
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActive(page * cardsPerPage + index); }
   };
   return <section className="crius-technologies" ref={sectionRef} id="innovative-technologies" aria-labelledby="technology-heading"><div className="tech-container">
     <div className="tech-transition" aria-hidden="true"><span/></div>
-    <div className="tech-heading"><div className="tech-title"><span className="tech-eyebrow">Our Manufacturing Range</span><h2 id="technology-heading">12 Innovative Technologies</h2></div><div className="tech-description"><p>Explore our innovative pharmaceutical and nutraceutical manufacturing technologies, from product development to delivery.</p></div></div>
-    <div className="tech-page-frame" key={`${cardsPerPage}-${page}`}><div className="tech-accordion" id="technologyAccordion" onTouchStart={(event) => setTouchStart(event.changedTouches[0].clientX)} onTouchEnd={(event) => { if (touchStart === null) return; const distance = touchStart - event.changedTouches[0].clientX; if (distance > 55) movePage(1); else if (distance < -55) movePage(-1); setTouchStart(null); }}>
-      {visibleTechnologies.map((technology, index) => <article key={technology.name} className={`tech-card${active === index ? " is-active" : ""}`} tabIndex={0} aria-label={technology.name} aria-expanded={active === index} onMouseEnter={() => matchMedia("(hover: hover)").matches && setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} onKeyDown={(event) => handleKeyDown(event, index)}>
+    <div className="tech-heading"><div className="tech-title"><span className="tech-eyebrow">Our Manufacturing Range</span><h2 id="technology-heading">Innovative Technologies</h2></div><div className="tech-description"><p>Explore our innovative pharmaceutical and nutraceutical manufacturing technologies, from product development to delivery.</p></div></div>
+    <div className="tech-page-frame" key={`${cardsPerPage}-${page}`}><div className="tech-accordion" id="technologyAccordion" onTouchStart={(event) => setTouchStart(event.changedTouches[0].clientX)} onTouchEnd={(event) => { if (touchStart === null) return; const distance = touchStart - event.changedTouches[0].clientX; if (distance > 55) moveTechnology(1); else if (distance < -55) moveTechnology(-1); setTouchStart(null); }}>
+      {visibleTechnologies.map((technology, index) => <article key={technology.name} className={`tech-card${active === page * cardsPerPage + index ? " is-active" : ""}`} tabIndex={0} aria-label={technology.name} aria-expanded={active === page * cardsPerPage + index} onMouseEnter={() => matchMedia("(hover: hover)").matches && setActive(page * cardsPerPage + index)} onFocus={() => setActive(page * cardsPerPage + index)} onClick={() => setActive(page * cardsPerPage + index)} onKeyDown={(event) => handleKeyDown(event, index)}>
         <div className="tech-card-image"><img src={technology.image} alt={technology.description} loading={index === 0 ? "eager" : "lazy"}/></div>
-        <a className="tech-card-arrow" href={technology.link} tabIndex={active === index ? 0 : -1} aria-label={`Read about ${technology.name}`} onClick={(event) => event.stopPropagation()}>↗</a>
+        <a className="tech-card-arrow" href={technology.link} tabIndex={active === page * cardsPerPage + index ? 0 : -1} aria-label={`Read about ${technology.name}`} onClick={(event) => event.stopPropagation()}>↗</a>
         <div className="tech-card-content"><h3>{technology.name}</h3><p>{technology.description}</p></div>
       </article>)}
     </div></div>
-    <div className="tech-navigation"><button type="button" onClick={() => movePage(-1)} disabled={page === 0} aria-label="Previous technologies">←</button><span id="techCounter">{String(page + 1).padStart(2, "0")} / {String(pageCount).padStart(2, "0")}</span><button type="button" onClick={() => movePage(1)} disabled={page >= pageCount - 1} aria-label="Next technologies">→</button></div>
+    <div className="tech-navigation"><button type="button" onClick={() => moveTechnology(-1)} disabled={active === 0} aria-label="Previous technology">←</button><span id="techCounter" aria-live="polite">{String(active + 1).padStart(2, "0")} / {String(technologies.length).padStart(2, "0")}</span><button type="button" onClick={() => moveTechnology(1)} disabled={active === technologies.length - 1} aria-label="Next technology">→</button></div>
   </div></section>;
 }
 
