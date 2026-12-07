@@ -786,3 +786,17 @@ body{background:#f4f2ed}
   .home-page .tech-card-content h3 {font-size:14px}
   .home-page .tech-card-content p {font-size:10px}
 }
+
+
+/* Accreditation contrast and calm, readable motion */
+.home-page .crius-accreditations .accreditations-heading-row>p{color:#cbd2d8;line-height:1.75}
+.home-page .crius-accreditations .compliance-viewport{mask-image:none;-webkit-mask-image:none;clip-path:none!important;margin-top:32px;opacity:1!important}
+.home-page .crius-accreditations .compliance-group{gap:18px;padding:12px 18px 12px 0;animation-duration:55s}
+.home-page .crius-accreditations .compliance-mark{flex:0 0 190px;min-width:190px;height:132px;padding:18px 12px;background:#fff;border:1px solid #e4e8eb;border-radius:10px;color:#122b3a;opacity:1;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.home-page .crius-accreditations .compliance-mark:hover{background:#fff;border-color:#d5e4ea;transform:translateY(-4px);box-shadow:0 5px 18px #ffffff20}
+.home-page .crius-accreditations .compliance-mark img{mix-blend-mode:normal;filter:none;opacity:1;width:150px;height:88px;max-width:100%}
+.home-page .crius-accreditations .compliance-wordmark strong{color:#163c50;font-size:21px}
+.home-page .crius-accreditations .compliance-wordmark small{color:#475b65;letter-spacing:.09em;font-size:9px}
+.home-page .crius-accreditations .compliance-wordmark>span{color:#237e80}
+@media(max-width:767px){.home-page .crius-accreditations .compliance-mark{flex-basis:165px;min-width:165px;height:112px}.home-page .crius-accreditations .compliance-group{gap:14px;padding-right:14px}.home-page .crius-accreditations .compliance-wordmark strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.home-page .crius-accreditations .compliance-viewport{overflow-x:auto}.home-page .crius-accreditations .compliance-group{animation:none}.home-page .crius-accreditations .compliance-group[aria-hidden=true]{display:none}.home-page .crius-accreditations .compliance-mark{transition:none}}
