@@ -81,8 +81,7 @@ function TechnologyAccordionSection() {
         .fromTo(q(".tech-transition span"), { left: "18%", autoAlpha: .25 }, { left: "82%", autoAlpha: 1 }, 0)
         .fromTo(q(".tech-heading"), { y: 48, autoAlpha: 0, filter: "blur(7px)" }, { y: 0, autoAlpha: 1, filter: "blur(0px)" }, .08);
       gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 62%", toggleActions: "play reverse play reverse" }, defaults: { ease: "power3.out" } })
-        .from(q(".tech-card"), { y: 42, autoAlpha: 0, stagger: .1, duration: .85 })
-        .from(q(".tech-navigation"), { y: 18, autoAlpha: 0, duration: .7 }, "-=.35");
+        .from(q(".tech-card"), { y: 42, autoAlpha: 0, stagger: .1, duration: .85 });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
