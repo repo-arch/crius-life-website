@@ -2,12 +2,13 @@ import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles.css";
 
 const SITE_BASE = import.meta.env.BASE_URL;
 const asset = (path) => SITE_BASE + path.replace(/^\//, "");
 
-gsap.registerPlugin(ScrollTrigger, CustomEase);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, CustomEase);
 const products=["W8.webp","W2.webp","vitamins3.webp"].map((name)=>`https://criuslife.com/wp-content/uploads/2025/03/${name}`);
 
 const innovationStats = [
@@ -27,17 +28,16 @@ function DrivingInnovationSection() {
         const target = Number(el.dataset.target);
         if (reduced) { el.textContent = target.toLocaleString("en-IN"); return; }
         const count = { value: 0 };
-        gsap.to(count, { value: target, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play reverse play reverse" }, onUpdate: () => { el.textContent = Math.round(count.value).toLocaleString("en-IN"); } });
+        gsap.to(count, { value: target, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play none none none", once: true }, onUpdate: () => { el.textContent = Math.round(count.value).toLocaleString("en-IN"); } });
       });
       if (reduced) return;
       const q = gsap.utils.selector(sectionRef);
-      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 78%", toggleActions: "play reverse play reverse", invalidateOnRefresh: true }, defaults: { ease: "power3.out" } })
+      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 78%", toggleActions: "play none none none", once: true, invalidateOnRefresh: true }, defaults: { ease: "power3.out" } })
         .from(q(".innovation-eyebrow"), { y: 25, autoAlpha: 0, duration: .6 })
         .from(q(".innovation-heading"), { y: 40, autoAlpha: 0, duration: .9 }, "-=.35")
         .from(q(".innovation-card"), { y: 45, autoAlpha: 0, duration: .85, stagger: .12 }, "-=.4")
         .from(q(".innovation-description"), { y: 30, autoAlpha: 0, duration: .8 }, "-=.2")
         .from(q(".innovation-about-button"), { y: 20, autoAlpha: 0, duration: .6 }, "-=.3");
-      gsap.to(q(".innovation-description"), { y: -24, autoAlpha: .42, ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "bottom bottom", end: "bottom 45%", scrub: 1.1 } });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -78,9 +78,9 @@ function TechnologyAccordionSection() {
       const q = gsap.utils.selector(sectionRef);
       gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 92%", end: "top 48%", scrub: 1.1 }, defaults: { ease: "none" } })
         .fromTo(q(".tech-transition"), { scaleX: 0, autoAlpha: .25 }, { scaleX: 1, autoAlpha: 1 }, 0)
-        .fromTo(q(".tech-transition span"), { left: "18%", autoAlpha: .25 }, { left: "82%", autoAlpha: 1 }, 0)
-        .fromTo(q(".tech-heading"), { y: 48, autoAlpha: 0, filter: "blur(7px)" }, { y: 0, autoAlpha: 1, filter: "blur(0px)" }, .08);
-      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 62%", toggleActions: "play reverse play reverse" }, defaults: { ease: "power3.out" } })
+        .fromTo(q(".tech-transition span"), { left: "18%", autoAlpha: .25 }, { left: "82%", autoAlpha: 1 }, 0);
+      gsap.from(q(".tech-heading"), { y: 22, autoAlpha: 0, duration: .75, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 88%", once: true } });
+      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 62%", toggleActions: "play none none none", once: true }, defaults: { ease: "power3.out" } })
         .from(q(".tech-card"), { y: 42, autoAlpha: 0, stagger: .1, duration: .85 });
     }, sectionRef);
     return () => ctx.revert();
@@ -162,8 +162,8 @@ function ServicesSection() {
         gsap.timeline({ scrollTrigger: { trigger: section, start: "top 96%", end: "top 38%", scrub: 1.1 }, defaults: { ease: "none" } })
           .fromTo(section.querySelector(".services-transition-rule span"), { scaleX: 0 }, { scaleX: 1 }, 0)
           .fromTo(section.querySelector(".services-transition-brand"), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, .05)
-          .fromTo(section.querySelector(".services-transition-caption"), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, .08)
-          .fromTo(section.querySelector(".services-heading"), { y: 30, autoAlpha: 0, filter: "blur(5px)" }, { y: 0, autoAlpha: 1, filter: "blur(0px)" }, .14);
+          .fromTo(section.querySelector(".services-transition-caption"), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, .08);
+        gsap.from(section.querySelector(".services-heading"), { y: 20, autoAlpha: 0, duration: .75, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 82%", once: true } });
       }
 
       media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
@@ -174,10 +174,10 @@ function ServicesSection() {
           scrollTrigger: {
             trigger: section,
             start: "top top+=80px",
-            end: () => `+=${Math.max(650, getDistance() * .95)}`,
+            end: () => `+=${Math.max(900, getDistance() * 1.35)}`,
             pin: true,
             pinSpacing: true,
-            scrub: .9,
+            scrub: 1.5,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => updatePosition(self.progress),
@@ -264,7 +264,7 @@ function BusinessEnquirySection() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const ctx = gsap.context(() => {
-      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 78%", toggleActions: "play reverse play reverse" }, defaults: { ease: "power3.out" } })
+      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 78%", toggleActions: "play none none none", once: true }, defaults: { ease: "power3.out" } })
         .from(".enquiry-contact", { y: 50, autoAlpha: 0, duration: .9 })
         .from(".enquiry-main h2", { y: 34, autoAlpha: 0, duration: .85 }, "-=.55")
         .from(".enquiry-field", { y: 30, autoAlpha: 0, duration: .7, stagger: .08 }, "-=.45")
@@ -344,15 +344,15 @@ function FrequentlyAskedQuestionsSection() {
       const rightMask = right.querySelector(".faq-image-mask");
       const leftImage = left.querySelector("img");
       const rightImage = right.querySelector("img");
-      gsap.from(".faq-heading", { y: 34, autoAlpha: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play reverse play reverse" } });
-      gsap.from(".faq-item", { y: 24, autoAlpha: 0, duration: .65, stagger: .09, ease: "power2.out", scrollTrigger: { trigger: ".faq-accordion", start: "top 82%", toggleActions: "play reverse play reverse" } });
+      gsap.from(".faq-heading", { y: 34, autoAlpha: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play none none none", once: true } });
+      gsap.from(".faq-item", { y: 24, autoAlpha: 0, duration: .65, stagger: .09, ease: "power2.out", scrollTrigger: { trigger: ".faq-accordion", start: "top 82%", toggleActions: "play none none none", once: true } });
+      gsap.fromTo(leftMask, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)", duration: .85, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true } });
+      gsap.fromTo(rightMask, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)", duration: .85, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true } });
       media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(left, { y: 170, rotation: -5 }, { y: -110, rotation: 2, ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1.3 } });
         gsap.fromTo(right, { y: -130, rotation: 5 }, { y: 125, rotation: -2, ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1.3 } });
         gsap.fromTo(leftImage, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1.3 } });
         gsap.fromTo(rightImage, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1.3 } });
-        gsap.fromTo(leftMask, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top 95%", end: "top 35%", scrub: .9 } });
-        gsap.fromTo(rightMask, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top 95%", end: "top 35%", scrub: .9 } });
       });
       media.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(left, { y: 36, rotation: -1.5 }, { y: -24, rotation: 0, ease: "none", scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1 } });
@@ -422,13 +422,13 @@ function LatestBlogsSection() {
       const featured = section.querySelector(".insight-article.featured");
       const secondary = section.querySelectorAll(".insight-article.secondary");
       const ease = CustomEase.create("criusInsightsEase", "0.22,1,0.36,1");
-      gsap.from(words, { yPercent: 110, autoAlpha: 0, duration: 1, stagger: .065, ease, scrollTrigger: { trigger: section, start: "top 78%", toggleActions: "play reverse play reverse" } });
+      gsap.from(words, { yPercent: 110, autoAlpha: 0, duration: 1, stagger: .065, ease, scrollTrigger: { trigger: section, start: "top 78%", toggleActions: "play none none none", once: true } });
       if (featured) {
         const mask = featured.querySelector(".insight-image-mask");
         const image = featured.querySelector(".insight-image-parallax");
         const content = featured.querySelector(".insight-content");
-        gsap.fromTo(mask, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.4, ease, scrollTrigger: { trigger: featured, start: "top 76%", toggleActions: "play reverse play reverse" } });
-        gsap.from(content, { y: 36, autoAlpha: 0, duration: .85, ease, scrollTrigger: { trigger: content, start: "top 84%", toggleActions: "play reverse play reverse" } });
+        gsap.fromTo(mask, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.4, ease, scrollTrigger: { trigger: featured, start: "top 76%", toggleActions: "play none none none", once: true } });
+        gsap.from(content, { y: 36, autoAlpha: 0, duration: .85, ease, scrollTrigger: { trigger: content, start: "top 84%", toggleActions: "play none none none", once: true } });
         gsap.fromTo(image, { yPercent: 10 }, { yPercent: -8, ease: "none", scrollTrigger: { trigger: featured, start: "top bottom", end: "bottom top", scrub: 1.2 } });
       }
       secondary.forEach((article, index) => {
@@ -436,9 +436,9 @@ function LatestBlogsSection() {
         const image = article.querySelector(".insight-image-parallax");
         const content = article.querySelector(".insight-content");
         const delay = index * .18;
-        gsap.from(article, { x: 52, autoAlpha: 0, duration: .85, delay, ease, scrollTrigger: { trigger: article, start: "top 84%", toggleActions: "play reverse play reverse" } });
-        gsap.fromTo(mask, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.15, delay, ease, scrollTrigger: { trigger: article, start: "top 82%", toggleActions: "play reverse play reverse" } });
-        gsap.from(content, { y: 22, autoAlpha: 0, duration: .75, delay: delay + .12, ease, scrollTrigger: { trigger: article, start: "top 82%", toggleActions: "play reverse play reverse" } });
+        gsap.from(article, { x: 52, autoAlpha: 0, duration: .85, delay, ease, scrollTrigger: { trigger: article, start: "top 84%", toggleActions: "play none none none", once: true } });
+        gsap.fromTo(mask, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.15, delay, ease, scrollTrigger: { trigger: article, start: "top 82%", toggleActions: "play none none none", once: true } });
+        gsap.from(content, { y: 22, autoAlpha: 0, duration: .75, delay: delay + .12, ease, scrollTrigger: { trigger: article, start: "top 82%", toggleActions: "play none none none", once: true } });
         gsap.fromTo(image, { yPercent: 8 }, { yPercent: -7, ease: "none", scrollTrigger: { trigger: article, start: "top bottom", end: "bottom top", scrub: 1.2 } });
       });
     }, section);
@@ -485,12 +485,12 @@ function WhyPartnerWithCriusSection() {
       const mask = ref.current.querySelector(".partner-image-mask");
       const image = mask.querySelector("img");
       const productTile = ref.current.querySelector(".partner-product-float");
-      gsap.fromTo(mask, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)", duration: 1.2, ease: "power4.inOut", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play reverse play reverse" } });
+      gsap.fromTo(mask, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)", duration: 1.2, ease: "power4.inOut", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play none none none", once: true } });
       gsap.fromTo(image, { scale: 1.18, yPercent: 8 }, { scale: 1.02, yPercent: -7, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 1.2 } });
-      gsap.from(productTile, { x: 48, autoAlpha: 0, duration: .85, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 72%", toggleActions: "play reverse play reverse" } });
+      gsap.from(productTile, { x: 48, autoAlpha: 0, duration: .85, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 72%", toggleActions: "play none none none", once: true } });
       gsap.fromTo(productTile, { yPercent: 15, rotation: 5 }, { yPercent: -12, rotation: -3, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 1.25 } });
-      gsap.from(ref.current.querySelectorAll(".partner-copy > *"), { x: 36, autoAlpha: 0, stagger: .13, duration: .82, ease: CustomEase.create("partnerEase", "0.22,1,0.36,1"), scrollTrigger: { trigger: ref.current, start: "top 77%", toggleActions: "play reverse play reverse" } });
-      gsap.from(ref.current.querySelectorAll(".partner-pillar"), { x: 42, autoAlpha: 0, stagger: .12, duration: .75, ease: "power3.out", scrollTrigger: { trigger: ref.current.querySelector(".partner-pillars"), start: "top 86%", toggleActions: "play reverse play reverse" } });
+      gsap.from(ref.current.querySelectorAll(".partner-copy > *"), { x: 36, autoAlpha: 0, stagger: .13, duration: .82, ease: CustomEase.create("partnerEase", "0.22,1,0.36,1"), scrollTrigger: { trigger: ref.current, start: "top 77%", toggleActions: "play none none none", once: true } });
+      gsap.from(ref.current.querySelectorAll(".partner-pillar"), { x: 42, autoAlpha: 0, stagger: .12, duration: .75, ease: "power3.out", scrollTrigger: { trigger: ref.current.querySelector(".partner-pillars"), start: "top 86%", toggleActions: "play none none none", once: true } });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -503,10 +503,10 @@ function ManagementMessageSection() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const image = ref.current.querySelector(".management-portrait");
-      gsap.fromTo(image, { clipPath: "inset(100% 0 0 0)", y: 45 }, { clipPath: "inset(0% 0 0 0)", y: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play reverse play reverse" } });
+      gsap.fromTo(image, { clipPath: "inset(100% 0 0 0)", y: 45 }, { clipPath: "inset(0% 0 0 0)", y: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play none none none", once: true } });
       gsap.fromTo(image.querySelector("img"), { scale: 1.2, yPercent: 8 }, { scale: 1.04, yPercent: -5, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 1.15 } });
-      gsap.from(ref.current.querySelectorAll(".management-copy > *"), { y: 28, autoAlpha: 0, stagger: .14, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play reverse play reverse" } });
-      gsap.fromTo(ref.current.querySelector("blockquote"), { clipPath: "inset(100% 0 0 0)", y: 22 }, { clipPath: "inset(0)", y: 0, duration: 1.05, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 56%", toggleActions: "play reverse play reverse" } });
+      gsap.from(ref.current.querySelectorAll(".management-copy > *"), { y: 28, autoAlpha: 0, stagger: .14, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play none none none", once: true } });
+      gsap.fromTo(ref.current.querySelector("blockquote"), { clipPath: "inset(100% 0 0 0)", y: 22 }, { clipPath: "inset(0)", y: 0, duration: 1.05, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 56%", toggleActions: "play none none none", once: true } });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -534,7 +534,7 @@ function GroupCompaniesSection() {
       panels.forEach((panel, i) => {
         const image = panel.querySelector(".facility-image-motion");
         const revealFrom = i % 2 ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)";
-        gsap.fromTo(panel, { clipPath: revealFrom, x: i % 2 ? 24 : -24, autoAlpha: 0 }, { clipPath: "inset(0)", x: 0, autoAlpha: 1, duration: 1.05, delay: i * .1, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play reverse play reverse" } });
+        gsap.fromTo(panel, { clipPath: revealFrom, x: i % 2 ? 24 : -24, autoAlpha: 0 }, { clipPath: "inset(0)", x: 0, autoAlpha: 1, duration: 1.05, delay: i * .1, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play none none none", once: true } });
         gsap.fromTo(image, { yPercent: i % 2 ? 12 : -10 }, { yPercent: i % 2 ? -10 : 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 1.25 } });
       });
     }, ref);
@@ -555,8 +555,8 @@ function AccreditationsSection() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from(".accreditations-copy > *", { y: 28, autoAlpha: 0, stagger: .12, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 82%", toggleActions: "play reverse play reverse" } });
-      gsap.from(".compliance-viewport", { clipPath: "inset(0 100% 0 0)", duration: 1.1, ease: "power3.inOut", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play reverse play reverse" } });
+      gsap.from(".accreditations-copy > *", { y: 28, autoAlpha: 0, stagger: .12, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 82%", toggleActions: "play none none none", once: true } });
+      gsap.from(".compliance-viewport", { clipPath: "inset(0 100% 0 0)", duration: 1.1, ease: "power3.inOut", scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play none none none", once: true } });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -578,11 +578,11 @@ function GlobalReachSection() {
       const line = ref.current.querySelector(".reach-route-path");
       const length = line.getTotalLength();
       gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
-      gsap.to(line, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out", scrollTrigger: { trigger: map, start: "top 72%", toggleActions: "play reverse play reverse" } });
-      gsap.from(map, { clipPath: "inset(0 100% 0 0)", duration: 1.25, ease: "power4.inOut", scrollTrigger: { trigger: map, start: "top 80%", toggleActions: "play reverse play reverse" } });
+      gsap.to(line, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out", scrollTrigger: { trigger: map, start: "top 72%", toggleActions: "play none none none", once: true } });
+      gsap.from(map, { clipPath: "inset(0 100% 0 0)", duration: 1.25, ease: "power4.inOut", scrollTrigger: { trigger: map, start: "top 80%", toggleActions: "play none none none", once: true } });
       gsap.fromTo(mapImage, { scale: 1.14, xPercent: 3 }, { scale: 1.02, xPercent: -2, ease: "none", scrollTrigger: { trigger: map, start: "top bottom", end: "bottom top", scrub: 1.35 } });
-      gsap.from(ref.current.querySelectorAll(".reach-point"), { scale: 0, autoAlpha: 0, stagger: .12, duration: .65, ease: "back.out(2.2)", scrollTrigger: { trigger: map, start: "top 72%", toggleActions: "play reverse play reverse" } });
-      gsap.from(ref.current.querySelector(".reach-copy"), { x: -36, autoAlpha: 0, duration: .85, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play reverse play reverse" } });
+      gsap.from(ref.current.querySelectorAll(".reach-point"), { scale: 0, autoAlpha: 0, stagger: .12, duration: .65, ease: "back.out(2.2)", scrollTrigger: { trigger: map, start: "top 72%", toggleActions: "play none none none", once: true } });
+      gsap.from(ref.current.querySelector(".reach-copy"), { x: -36, autoAlpha: 0, duration: .85, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play none none none", once: true } });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -597,13 +597,13 @@ function PrivateLabelSection() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const imgs = ref.current.querySelectorAll(".private-product");
-      gsap.from(imgs, { x: (i) => i % 2 ? 34 : -34, rotation: (i) => i % 2 ? 2.4 : -2.4, autoAlpha: 0, stagger: .08, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 76%", toggleActions: "play reverse play reverse" } });
+      gsap.from(imgs, { x: (i) => i % 2 ? 34 : -34, rotation: (i) => i % 2 ? 2.4 : -2.4, autoAlpha: 0, stagger: .08, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 76%", toggleActions: "play none none none", once: true } });
       imgs.forEach((tile, i) => {
         const image = tile.querySelector("img");
-        gsap.fromTo(image, { clipPath: i % 2 ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)" }, { clipPath: "inset(0)", duration: 1.05, delay: i * .055, ease: "power4.out", scrollTrigger: { trigger: tile, start: "top 88%", toggleActions: "play reverse play reverse" } });
+        gsap.fromTo(image, { clipPath: i % 2 ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)" }, { clipPath: "inset(0)", duration: 1.05, delay: i * .055, ease: "power4.out", scrollTrigger: { trigger: tile, start: "top 88%", toggleActions: "play none none none", once: true } });
         gsap.fromTo(tile, { y: i % 2 ? -16 : 20 }, { y: i % 2 ? 20 : -16, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 1.2 } });
       });
-      gsap.from(ref.current.querySelectorAll(".private-copy > *"), { y: 25, autoAlpha: 0, stagger: .12, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 76%", toggleActions: "play reverse play reverse" } });
+      gsap.from(ref.current.querySelectorAll(".private-copy > *"), { y: 25, autoAlpha: 0, stagger: .12, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 76%", toggleActions: "play none none none", once: true } });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -617,8 +617,8 @@ function FunctionalNutritionSection() {
     const ctx = gsap.context(() => {
       const mask = ref.current.querySelector(".nutrition-image-mask");
       const image = mask.querySelector("img");
-      gsap.fromTo(mask, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)", duration: 1.25, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play reverse play reverse" } });
-      gsap.from(ref.current.querySelectorAll(".nutrition-copy > *"), { y: 28, autoAlpha: 0, stagger: .13, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play reverse play reverse" } });
+      gsap.fromTo(mask, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)", duration: 1.25, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play none none none", once: true } });
+      gsap.from(ref.current.querySelectorAll(".nutrition-copy > *"), { y: 28, autoAlpha: 0, stagger: .13, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 75%", toggleActions: "play none none none", once: true } });
       gsap.fromTo(image, { scale: 1.18, yPercent: 9 }, { scale: 1.02, yPercent: -8, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: 1.25 } });
     }, ref);
     return () => ctx.revert();
@@ -647,9 +647,9 @@ function OurClientsSection() {
     const observer = "ResizeObserver" in window ? new ResizeObserver(updateSpeed) : null;
     if (observer && group) observer.observe(group);
     const ctx = gsap.context(() => {
-      gsap.from(section.querySelector(".clients-heading"), { y: 28, autoAlpha: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 82%", toggleActions: "play reverse play reverse" } });
-      gsap.fromTo(section.querySelector(".clients-viewport"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)", duration: 1.3, ease: "power4.inOut", scrollTrigger: { trigger: section, start: "top 78%", toggleActions: "play reverse play reverse" } });
-      gsap.from(section.querySelector(".clients-description"), { y: 24, autoAlpha: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 65%", toggleActions: "play reverse play reverse" } });
+      gsap.from(section.querySelector(".clients-heading"), { y: 28, autoAlpha: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 82%", toggleActions: "play none none none", once: true } });
+      gsap.fromTo(section.querySelector(".clients-viewport"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)", duration: 1.3, ease: "power4.inOut", scrollTrigger: { trigger: section, start: "top 78%", toggleActions: "play none none none", once: true } });
+      gsap.from(section.querySelector(".clients-description"), { y: 24, autoAlpha: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 65%", toggleActions: "play none none none", once: true } });
     }, section);
     return () => { observer?.disconnect(); ctx.revert(); };
   }, []);
@@ -663,11 +663,11 @@ function CreateCTASection() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const section = ref.current;
-      const timeline = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: section, start: "top bottom", end: "top 20%", scrub: 1.15, invalidateOnRefresh: true } });
-      timeline.fromTo(section.querySelector(".create-lets"), { x: () => -innerWidth * .32, yPercent: 24, autoAlpha: .25 }, { x: 0, yPercent: 0, autoAlpha: 1, duration: 1 }, 0)
-        .fromTo(section.querySelector(".create-word"), { x: () => innerWidth * .38, yPercent: 24, autoAlpha: .25 }, { x: 0, yPercent: 0, autoAlpha: 1, duration: 1 }, .08)
-        .fromTo(section.querySelector(".create-arrow"), { x: 55, y: 55, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: .8 }, .22)
-        .fromTo(section.querySelector(".create-contact"), { y: 44, autoAlpha: 0, clipPath: "inset(100% 0 0 0)" }, { y: 0, autoAlpha: 1, clipPath: "inset(0)", duration: .8 }, .3);
+      const timeline = gsap.timeline({ defaults: { ease: "power3.out", duration: .85 }, scrollTrigger: { trigger: section, start: "top 82%", once: true } });
+      timeline.from(section.querySelector(".create-lets"), { x: -65, y: 18, autoAlpha: 0 }, 0)
+        .from(section.querySelector(".create-word"), { x: 65, y: 18, autoAlpha: 0 }, .1)
+        .from(section.querySelector(".create-arrow"), { x: 24, y: 24, autoAlpha: 0, duration: .7 }, .22)
+        .from(section.querySelector(".create-contact"), { y: 24, autoAlpha: 0, duration: .7 }, .3);
       gsap.fromTo(section, { backgroundColor: "#000000" }, { backgroundColor: "#171717", ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "top 45%", scrub: 1 } });
     }, ref);
     return () => ctx.revert();
@@ -679,7 +679,7 @@ function SiteFooter({ isAboutPage }) {
   const ref = useRef(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => gsap.from(ref.current.querySelectorAll(".footer-column, .footer-bottom"), { y: 26, autoAlpha: 0, stagger: .1, duration: .75, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 88%", toggleActions: "play reverse play reverse" } }), ref);
+    const ctx = gsap.context(() => gsap.from(ref.current.querySelectorAll(".footer-column, .footer-bottom"), { y: 26, autoAlpha: 0, stagger: .1, duration: .75, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 88%", toggleActions: "play none none none", once: true } }), ref);
     return () => ctx.revert();
   }, []);
   return <footer className="site-footer" id="siteFooter" ref={ref}><div className="footer-inner"><div className="footer-column footer-brand"><a className="footer-wordmark" href={isAboutPage ? SITE_BASE + "#home" : "#home"} aria-label="Crius Group home"><img className="crius-brand-logo" src={asset("/images/crius-group-logo.png")} alt="Crius Group"/></a><p>Thoughtful health, made possible through science, quality and collaboration.</p><a className="footer-top" href={isAboutPage ? SITE_BASE + "#home" : "#home"}>Back to top ↑</a></div><div className="footer-column"><h2>Explore</h2><a href={isAboutPage ? SITE_BASE + "#about" : "#about"}>About Crius</a><a href={isAboutPage ? SITE_BASE + "#innovative-technologies" : "#innovative-technologies"}>Innovative Technologies</a><a href={isAboutPage ? SITE_BASE + "#criusServices" : "#criusServices"}>Manufacturing Services</a><a href={isAboutPage ? SITE_BASE + "#privateLabel" : "#privateLabel"}>Private Label</a></div><div className="footer-column"><h2>Discover</h2><a href={isAboutPage ? SITE_BASE + "#globalReach" : "#globalReach"}>Global Reach</a><a href={isAboutPage ? SITE_BASE + "#accreditations" : "#accreditations"}>Accreditations</a><a href={isAboutPage ? SITE_BASE + "#criusInsights" : "#criusInsights"}>Latest Blogs</a><a href={isAboutPage ? SITE_BASE + "#criusFaq" : "#criusFaq"}>FAQs</a></div><div className="footer-column"><h2>Contact</h2><a href="tel:+917888493321">+91 78884 93321</a><a href="mailto:domestic@criuslife.com">domestic@criuslife.com</a><a href="mailto:exports@criuslife.com">exports@criuslife.com</a><p>Plot No. 50, Sector-82, JLPL Industrial Area, Airport Road, Mohali 160055 (PB), India</p><div className="footer-social"><a href="https://www.linkedin.com/company/crius-group-of-companies" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://linktr.ee/criusgroup" target="_blank" rel="noreferrer">Social channels ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Crius Lifesciences</span><span><a href="https://criuslife.com/privacy-policy/">Privacy Policy</a><a href="https://criuslife.com/terms-and-conditions/">Terms &amp; Conditions</a></span></div></div></footer>;
@@ -867,12 +867,31 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen,setSearchOpen]=useState(false); const heroRef=useRef(null);
   const isAboutPage = window.location.pathname.replace(/\/+$/, "") === (SITE_BASE + "about-us").replace(/\/+$/, "");
-  useEffect(()=>{ if(isAboutPage)return; const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches; const ctx=gsap.context(()=>{ const slides=gsap.utils.toArray(".hero-product-slide"); gsap.set(slides,{autoAlpha:0,x:0,y:0}); if(slides[0]) gsap.set(slides[0],{autoAlpha:1}); if(!reduced){ const intro=gsap.timeline({defaults:{ease:"power3.out"}}); intro.from(".site-header",{y:-24,autoAlpha:0,duration:.65}).from(".hero-label",{y:18,autoAlpha:0,duration:.5},"-=.25").from(".hero-intro",{y:20,autoAlpha:0,duration:.55},"-=.3").from(".hero-title-line span",{yPercent:110,autoAlpha:0,duration:.75,stagger:.12},"-=.25").from(".hero-products",{x:48,autoAlpha:0,duration:.8},"-=.55").from(".hero-description",{y:18,autoAlpha:0,duration:.55},"-=.4"); gsap.to(".hero-content",{y:-45,autoAlpha:0,scrollTrigger:{trigger:".hero-section",start:"top top",end:"bottom top",scrub:1.5}}); gsap.to(".hero-products",{y:-70,scrollTrigger:{trigger:".hero-section",start:"top top",end:"bottom top",scrub:1.5}}); gsap.to(".hero-decoration",{y:-28,scrollTrigger:{trigger:".hero-section",start:"top top",end:"bottom top",scrub:2}}); } if(slides.length>1){const car=gsap.timeline({repeat:-1});slides.forEach((a,i)=>{const b=slides[(i+1)%slides.length];car.to({}, {duration:2.6}).to(a,{x:-58,y:-20,autoAlpha:0,duration:.72,ease:"power2.inOut"}).to(a.querySelector("img"),{scale:.92,rotation:-1.5,y:-14,duration:.55,ease:"power2.in"},"<").fromTo(b,{x:72,y:30,autoAlpha:0},{x:0,y:0,autoAlpha:1,duration:.55,ease:"power3.out",immediateRender:false},"<").fromTo(b.querySelector("img"),{scale:.84,rotation:3.5,y:28},{scale:1,rotation:0,y:0,duration:.68,ease:"power3.out",immediateRender:false},"<")}); const trigger=ScrollTrigger.create({trigger:heroRef.current,start:"top bottom",end:"bottom top",onEnter:()=>car.play(),onEnterBack:()=>car.play(),onLeave:()=>car.pause(),onLeaveBack:()=>car.pause()}); if(trigger.isActive)car.play(); else if(window.scrollY < heroRef.current.offsetTop + heroRef.current.offsetHeight)car.play()} },heroRef); return()=>ctx.revert()},[]);
+  useLayoutEffect(() => {
+    if (isAboutPage || matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)").matches) return;
+    const previousBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    const smoother = ScrollSmoother.create({ wrapper: "#smooth-wrapper", content: "#smooth-content", smooth: 1.25, smoothTouch: 0, effects: false });
+    const handleAnchor = (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      const hash = link?.getAttribute("href");
+      const target = hash?.length > 1 && document.getElementById(hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      history.pushState(null, "", hash);
+      smoother.scrollTo(target, true, "top 76px");
+    };
+    document.addEventListener("click", handleAnchor);
+    if (window.location.hash) smoother.scrollTo(window.location.hash, false, "top 76px");
+    ScrollTrigger.refresh();
+    return () => { document.removeEventListener("click", handleAnchor); smoother.kill(); document.documentElement.style.scrollBehavior = previousBehavior; };
+  }, [isAboutPage]);
+  useEffect(()=>{ if(isAboutPage)return; const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches; const ctx=gsap.context(()=>{ const slides=gsap.utils.toArray(".hero-product-slide"); gsap.set(slides,{autoAlpha:0,x:0,y:0}); if(slides[0]) gsap.set(slides[0],{autoAlpha:1}); if(!reduced){ const intro=gsap.timeline({defaults:{ease:"power3.out"}}); intro.from(".site-header",{y:-24,autoAlpha:0,duration:.65}).from(".hero-label",{y:18,autoAlpha:0,duration:.5},"-=.25").from(".hero-intro",{y:20,autoAlpha:0,duration:.55},"-=.3").from(".hero-title-line span",{yPercent:110,autoAlpha:0,duration:.75,stagger:.12},"-=.25").from(".hero-products",{x:48,autoAlpha:0,duration:.8},"-=.55").from(".hero-description",{y:18,autoAlpha:0,duration:.55},"-=.4"); gsap.to(".hero-content",{y:-25,scrollTrigger:{trigger:".hero-section",start:"top top",end:"bottom top",scrub:1.2}}); gsap.to(".hero-products",{y:-70,scrollTrigger:{trigger:".hero-section",start:"top top",end:"bottom top",scrub:1.5}}); gsap.to(".hero-decoration",{y:-28,scrollTrigger:{trigger:".hero-section",start:"top top",end:"bottom top",scrub:2}}); } if(slides.length>1){const car=gsap.timeline({repeat:-1});slides.forEach((a,i)=>{const b=slides[(i+1)%slides.length];car.to({}, {duration:2.6}).to(a,{x:-58,y:-20,autoAlpha:0,duration:.72,ease:"power2.inOut"}).to(a.querySelector("img"),{scale:.92,rotation:-1.5,y:-14,duration:.55,ease:"power2.in"},"<").fromTo(b,{x:72,y:30,autoAlpha:0},{x:0,y:0,autoAlpha:1,duration:.55,ease:"power3.out",immediateRender:false},"<").fromTo(b.querySelector("img"),{scale:.84,rotation:3.5,y:28},{scale:1,rotation:0,y:0,duration:.68,ease:"power3.out",immediateRender:false},"<")}); const trigger=ScrollTrigger.create({trigger:heroRef.current,start:"top bottom",end:"bottom top",onEnter:()=>car.play(),onEnterBack:()=>car.play(),onLeave:()=>car.pause(),onLeaveBack:()=>car.pause()}); if(trigger.isActive)car.play(); else if(window.scrollY < heroRef.current.offsetTop + heroRef.current.offsetHeight)car.play()} },heroRef); return()=>ctx.revert()},[]);
 
   return (
     <main className={isAboutPage ? "about-page" : "home-page"}>
       <header className="site-header"><div className="header-container"><a className="wordmark" href={isAboutPage ? SITE_BASE + "#home" : "#home"} aria-label="Crius Group home"><img className="crius-brand-logo" src={asset(isAboutPage ? "/images/crius-group-logo.png" : "/images/leadership/crius-logo-white.png")} alt="Crius Group"/></a><nav className={menuOpen?"main-navigation is-open":"main-navigation"} aria-label="Main navigation"><a href={isAboutPage ? SITE_BASE + "#home" : "#home"}>Home</a><a href={SITE_BASE + "about-us/"}>About Us</a><div className="nav-dropdown"><a href={isAboutPage ? SITE_BASE + "#innovative-technologies" : "#innovative-technologies"}>Our Products <span>⌄</span></a><div className="dropdown-panel"><a href={isAboutPage ? SITE_BASE + "#innovative-technologies" : "#innovative-technologies"}>Product Technologies</a><a href={isAboutPage ? SITE_BASE + "#privateLabel" : "#privateLabel"}>Private Label</a></div></div><a href={isAboutPage ? SITE_BASE + "#accreditations" : "#accreditations"}>Certifications</a><a href={isAboutPage ? SITE_BASE + "#criusServices" : "#criusServices"}>Infrastructure</a><a href={isAboutPage ? SITE_BASE + "#business-enquiry" : "#business-enquiry"}>Contact Us</a></nav><div className="header-actions"><a className="catalogue-button" href={isAboutPage ? SITE_BASE + "#innovative-technologies" : "#innovative-technologies"}>Catalogue ↗</a><button className="icon-button" onClick={()=>setSearchOpen(true)} aria-label="Open search">⌕</button><button className={`menu-toggle ${menuOpen?"active":""}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}><span/><span/></button></div></div>{searchOpen&&<div className="search-overlay"><form onSubmit={e=>{e.preventDefault();setSearchOpen(false)}}><input autoFocus placeholder="Search Crius Life" aria-label="Search Crius Life"/><button>Search ↗</button></form><button className="search-close" onClick={()=>setSearchOpen(false)} aria-label="Close search">×</button></div>}</header>
-      {isAboutPage ? <><AboutOpeningSection /><LeadershipSection /></> : <>
+      {isAboutPage ? <><AboutOpeningSection /><LeadershipSection /><SiteFooter isAboutPage /></> : <div id="smooth-wrapper"><div id="smooth-content">
         <section className="hero-section" id="home" ref={heroRef}><i className="hero-decoration floating-dot-small"/><i className="hero-decoration floating-dot-large"/><i className="hero-decoration rotating-ring"><span className="rotating-ring-orbit"/></i><div className="hero-container"><div className="hero-content"><p className="hero-label">Innovative health and wellness solutions</p><p className="hero-intro">Crius Lifesciences</p><h1 className="hero-title"><span className="hero-title-line"><span>Transforming health</span></span><span className="hero-title-line hero-title-second"><i className="hero-capsule"/><span>and wellness</span></span></h1><p className="hero-description">At Crius Lifesciences, our mission is to transform health and wellness through innovative, high-quality, and personalized solutions. We create advanced nutraceuticals and pharmaceuticals that address unique health needs and promote well-being.</p></div><div className="hero-products" aria-label="Crius Life product images">{products.map((src,i)=><div className="hero-product-slide" key={src}><img src={src} alt="Crius Lifesciences nutraceutical products" loading={i?"lazy":"eager"}/></div>)}</div></div></section>
         <DrivingInnovationSection />
         <TechnologyAccordionSection />
@@ -886,8 +905,8 @@ function App() {
         <OurClientsSection />
         <CreateCTASection />
         <AccreditationsSection />
-      </>}
-      <SiteFooter isAboutPage={isAboutPage} />
+        <SiteFooter isAboutPage={false} />
+      </div></div>}
     </main>
   );
 }
